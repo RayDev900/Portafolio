@@ -28,13 +28,51 @@ function Logo() {
   );
 }
 
+const badges = [
+  { I: Code2, t: "Frontend", s: "React · TS", c: "left-[2%] top-[22%]", d: "0s" },
+  { I: Server, t: "Backend", s: "Node · APIs", c: "right-[6%] top-[42%]", d: "1.4s" },
+  { I: Database, t: "Datos", s: "SQL · Cloud", c: "left-[-6%] bottom-[26%]", d: "2.8s" },
+];
+
 function Index() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background">
       <div className="bg-grid absolute inset-0" />
       <div className="absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/20 blur-[140px]" />
-      <div className="absolute -bottom-40 right-0 h-[500px] w-[500px] rounded-full bg-navy/60 blur-[120px]" />
+      <div className="absolute -bottom-32 right-[10%] h-[560px] w-[560px] rounded-full bg-primary/25 blur-[130px]" />
       <ParticleField />
+
+      {/* --- figure: suelta abajo a la derecha, cortada por el borde inferior --- */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-end">
+        <div className="relative h-[46vh] w-[80%] translate-y-[2.5vh] sm:h-[58vh] sm:w-[60%] sm:translate-y-[1.5vh] lg:h-[88vh] lg:w-[48%] lg:translate-y-0">
+          {/* órbitas */}
+          <div className="absolute left-[46%] top-[54%] hidden h-[30vh] w-[30vh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15 lg:block" />
+          <div className="absolute left-[46%] top-[54%] hidden h-[48vh] w-[48vh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/12 lg:block" />
+          <div className="absolute left-[46%] top-[54%] hidden h-[66vh] w-[66vh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-primary/10 lg:block" />
+          <div className="absolute left-[46%] top-[54%] hidden h-[48vh] w-[48vh] -translate-x-1/2 -translate-y-1/2 animate-spin [animation-duration:38s] lg:block">
+            <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-glow shadow-glow" />
+          </div>
+          <div className="absolute left-[46%] top-[54%] hidden h-[66vh] w-[66vh] -translate-x-1/2 -translate-y-1/2 animate-spin [animation-duration:60s] [animation-direction:reverse] lg:block">
+            <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
+          </div>
+
+          <img
+            src={portrait.url}
+            alt="Ray, desarrollador Full-Stack"
+            className="relative z-10 h-full w-full translate-x-[7%] object-contain object-bottom drop-shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+          />
+
+          {badges.map(({ I, t, s, c, d }) => (
+            <div key={t} className={`glass animate-float absolute z-20 hidden items-center gap-3 rounded-2xl px-4 py-3 lg:flex ${c}`} style={{ animationDelay: d }}>
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/20 text-primary-glow"><I className="h-4 w-4" /></span>
+              <div>
+                <div className="text-sm font-semibold">{t}</div>
+                <div className="font-mono text-xs text-muted-foreground">{s}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
 
       <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
         <Logo />
@@ -48,8 +86,8 @@ function Index() {
         </a>
       </header>
 
-      <section className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-6 pb-16 pt-6 lg:grid-cols-2 lg:pt-10">
-        <div className="animate-fade-up">
+      <section className="relative z-10 mx-auto flex min-h-[calc(100vh-88px)] max-w-7xl items-center px-6 pb-[42vh] lg:pb-16">
+        <div className="max-w-xl animate-fade-up">
           <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs text-muted-foreground">
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary-glow" /> Disponible para nuevos proyectos
           </span>
@@ -69,7 +107,7 @@ function Index() {
             </a>
             <a href="#" className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium transition hover:border-primary">Ver proyectos</a>
           </div>
-          <div className="mt-10 flex items-center gap-6 border-t border-border pt-6">
+          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-border pt-6">
             {[["3+", "Años de experiencia"], ["20+", "Proyectos"], ["100%", "Compromiso"]].map(([v, l]) => (
               <div key={l}>
                 <div className="font-display text-2xl font-bold">{v}</div>
@@ -82,22 +120,6 @@ function Index() {
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-md animate-fade-up [animation-delay:.15s]">
-          <div className="absolute inset-x-6 bottom-0 top-16 rounded-[2rem] border border-border bg-gradient-to-b from-secondary/70 to-card" />
-          <div className="absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/40 blur-3xl" />
-          <img src={portrait.url} alt="Ray, desarrollador Full-Stack" className="relative z-10 h-full w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_80%,transparent)]" />
-          {[
-            { I: Code2, t: "Frontend", s: "React · TS", c: "left-0 top-28" },
-            { I: Server, t: "Backend", s: "Node · APIs", c: "-right-2 top-1/2" },
-            { I: Database, t: "Datos", s: "SQL · Cloud", c: "left-2 bottom-16" },
-          ].map(({ I, t, s, c }, i) => (
-            <div key={t} className={`glass animate-float absolute z-20 flex items-center gap-3 rounded-2xl px-4 py-3 ${c}`} style={{ animationDelay: `${i * 1.2}s` }}>
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/20 text-primary-glow"><I className="h-4 w-4" /></span>
-              <div><div className="text-sm font-semibold">{t}</div><div className="font-mono text-xs text-muted-foreground">{s}</div></div>
-            </div>
-          ))}
         </div>
       </section>
     </main>
