@@ -102,6 +102,35 @@
   --navy: oklch(0.23 0.1 265);
   --gradient-text: linear-gradient(100deg, oklch(0.99 0 0), var(--primary-glow) 60%, var(--primary));
   --shadow-glow: 0 0 40px -8px color-mix(in oklab, var(--primary) 70%, transparent);
+  --shadow-portrait: 0 20px 60px oklch(0 0 0 / 65%);
+  --matrix-panel: oklch(0.12 0.026 151 / 80%);
+  --matrix-ambient: oklch(0.17 0.036 153);
+  --matrix-glitch: oklch(0.73 0.17 195);
+}
+
+html[data-theme="hacker"] {
+  --background: oklch(0.127 0.026 151);
+  --foreground: oklch(0.976 0.033 153);
+  --card: oklch(0.16 0.037 153);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.869 0.285 145);
+  --primary-glow: oklch(0.871 0.15 154);
+  --primary-foreground: var(--background);
+  --secondary: oklch(0.27 0.065 151);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.19 0.035 151);
+  --muted-foreground: oklch(0.77 0.105 157);
+  --accent: oklch(0.24 0.065 151);
+  --accent-foreground: var(--foreground);
+  --border: color-mix(in oklab, var(--primary) 25%, transparent);
+  --input: var(--border);
+  --ring: var(--primary);
+  --navy: oklch(0.25 0.064 151);
+  --gradient-text: linear-gradient(100deg, var(--foreground), var(--primary-glow) 60%, var(--primary));
+  --shadow-glow: 0 0 26px -8px color-mix(in oklab, var(--primary) 40%, transparent);
+  --shadow-portrait: 0 0 22px color-mix(in oklab, var(--primary) 16%, transparent);
 }
 
 @layer base {
@@ -139,3 +168,57 @@
 @keyframes fade-up { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
 @utility animate-float { animation: float-y 6s ease-in-out infinite; }
 @utility animate-fade-up { animation: fade-up .8s cubic-bezier(.2,.7,.2,1) both; }
+
+.hero-shell { transition: background-color 300ms, color 300ms; }
+.hero-avatar { filter: drop-shadow(var(--shadow-portrait)); }
+.avatar-layer { transition: opacity 400ms; }
+.avatar-dark { opacity: 0; }
+html[data-theme="hacker"] .avatar-dev { opacity: 0; }
+html[data-theme="hacker"] .avatar-dark { opacity: 1; }
+.avatar-hacker { animation: avatar-glitch 400ms steps(2, end); }
+.hacker-radial, .hacker-scanlines, .radar-sweep { opacity: 0; }
+html[data-theme="hacker"] .dev-light { opacity: 0; }
+html[data-theme="hacker"] .hacker-radial {
+  opacity: 1;
+  background: radial-gradient(ellipse at 78% 65%, color-mix(in oklab, var(--matrix-ambient) 75%, transparent), transparent 65%);
+}
+html[data-theme="hacker"] .hacker-scanlines {
+  opacity: .035;
+  background: repeating-linear-gradient(transparent 0 3px, var(--foreground) 3px 4px);
+}
+html[data-theme="hacker"] .bg-grid {
+  background-size: 60px 60px;
+  background-image: linear-gradient(to right, color-mix(in oklab, var(--primary) 5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--primary) 5%, transparent) 1px, transparent 1px);
+}
+html[data-theme="hacker"] .radar-sweep {
+  opacity: .18;
+  background: conic-gradient(from 0deg, transparent 0deg 280deg, color-mix(in oklab, var(--primary) 30%, transparent) 350deg, transparent 360deg);
+  animation: radar-turn 12s linear infinite;
+  box-shadow: var(--shadow-glow);
+}
+html[data-theme="hacker"] .floating-card {
+  background: var(--matrix-panel);
+  box-shadow: var(--shadow-glow);
+  animation-name: hacker-float;
+}
+html[data-theme="hacker"] .floating-subtitle::after { content: "_"; position: absolute; animation: cursor-blink 1s steps(2) infinite; }
+html[data-theme="hacker"] .hero-greeting { font-family: var(--font-mono); }
+html[data-theme="hacker"] .title-stack { color: var(--primary); -webkit-text-fill-color: var(--primary); }
+.terminal-cursor { animation: cursor-blink 1s steps(2) infinite; }
+html[data-theme="hacker"] nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+html[data-theme="hacker"] a[aria-label]:hover { box-shadow: var(--shadow-glow); border-color: var(--primary); }
+.theme-toggle-thumb { position: absolute; left: 5px; top: 5px; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in oklab, var(--primary) 30%, transparent); border: 1px solid var(--border); transition: transform 300ms; }
+html[data-theme="hacker"] .theme-toggle-thumb { transform: translateX(36px); }
+.theme-sweep { position: fixed; inset: 0; z-index: 100; pointer-events: auto; background: color-mix(in oklab, var(--background) 85%, transparent); animation: theme-flash 600ms ease-in-out both; overflow: hidden; }
+.theme-sweep-glyphs { position: absolute; inset: -100% 0 0; color: var(--primary); font: 32px var(--font-mono); word-spacing: 35px; writing-mode: vertical-rl; width: 100%; text-shadow: 3px 0 var(--matrix-glitch); animation: matrix-sweep 600ms linear both; }
+@keyframes cursor-blink { 50% { opacity: 0; } }
+@keyframes radar-turn { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes hacker-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes avatar-glitch { 0%,100% { transform: translateX(7%); } 20% { transform: translateX(calc(7% + 3px)); clip-path: inset(0 0 2% 0); } 40% { transform: translateX(calc(7% - 3px)); } 60% { clip-path: inset(1% 0 0 0); } }
+@keyframes theme-flash { 0%,100% { opacity: 0; } 45%,55% { opacity: 1; } }
+@keyframes matrix-sweep { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-fade-up, .animate-spin, .animate-pulse, .avatar-hacker, .terminal-cursor, .radar-sweep, .floating-subtitle::after, .theme-sweep-glyphs { animation: none !important; }
+  .avatar-layer, .hero-shell, .theme-toggle-thumb { transition-duration: 150ms; }
+  .theme-sweep { animation-duration: 150ms; }
+}

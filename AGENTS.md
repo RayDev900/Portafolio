@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Hero architecture
+- Keep TanStack Start routing and shared theme context at the root; the existing framework avoids a migration for presentation changes.
+- Use html data-theme tokens and an early storage script for appearance preferences; hydrate theme context after mounting to avoid mismatches and incorrect-theme flashes.
+- Share hero layout, text and floating cards across themes; only backgrounds and avatar layers differ to preserve alignment.
+- Use CSS transitions and canvas animation instead of adding an animation dependency; the requested effects do not require an additional library.
+- Store uploaded avatars as CDN asset pointers, cropping only transparent bottom padding; this keeps binaries out of source and aligns the visible laptop with the hero edge.

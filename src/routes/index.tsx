@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Download, Github, Linkedin, Mail, Code2, Database, Server } from "lucide-react";
 import { ParticleField } from "@/components/ParticleField";
-import portrait from "@/assets/ray-portrait.png.asset.json";
+import { MatrixRain } from "@/components/MatrixRain";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { useTheme } from "@/components/ThemeProvider";
+import { HeroAvatar } from "@/components/HeroAvatar";
+import { FloatingCard } from "@/components/FloatingCard";
+import { HeroTitle } from "@/components/HeroTitle";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,16 +40,20 @@ const badges = [
 ];
 
 function Index() {
+  const { theme } = useTheme();
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="hero-shell relative min-h-screen overflow-hidden bg-background">
       <div className="bg-grid absolute inset-0" />
-      <div className="absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/20 blur-[140px]" />
-      <div className="absolute -bottom-32 right-[10%] h-[560px] w-[560px] rounded-full bg-primary/25 blur-[130px]" />
-      <ParticleField />
+      <div className="dev-light absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/20 blur-[140px]" />
+      <div className="dev-light absolute -bottom-32 right-[10%] h-[560px] w-[560px] rounded-full bg-primary/25 blur-[130px]" />
+      {theme === "hacker" ? <MatrixRain /> : <ParticleField />}
+      <div className="hacker-radial pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="hacker-scanlines pointer-events-none absolute inset-0 z-[6]" aria-hidden="true" />
 
       {/* --- figure: suelta abajo a la derecha, cortada por el borde inferior --- */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-end">
         <div className="relative h-[46vh] w-[80%] translate-y-[2.5vh] sm:h-[58vh] sm:w-[60%] sm:translate-y-[1.5vh] lg:h-[88vh] lg:w-[48%] lg:translate-y-0">
+          <div className="radar-sweep absolute left-[46%] top-[54%] hidden h-[66vh] w-[66vh] -translate-x-1/2 -translate-y-1/2 rounded-full lg:block" aria-hidden="true" />
           {/* órbitas */}
           <div className="absolute left-[46%] top-[54%] hidden h-[30vh] w-[30vh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15 lg:block" />
           <div className="absolute left-[46%] top-[54%] hidden h-[48vh] w-[48vh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/12 lg:block" />
@@ -56,20 +65,10 @@ function Index() {
             <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
           </div>
 
-          <img
-            src={portrait.url}
-            alt="Ray, desarrollador Full-Stack"
-            className="relative z-10 h-full w-full translate-x-[7%] object-contain object-bottom drop-shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
-          />
+          <HeroAvatar />
 
           {badges.map(({ I, t, s, c, d }) => (
-            <div key={t} className={`glass animate-float absolute z-20 hidden items-center gap-3 rounded-2xl px-4 py-3 lg:flex ${c}`} style={{ animationDelay: d }}>
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/20 text-primary-glow"><I className="h-4 w-4" /></span>
-              <div>
-                <div className="text-sm font-semibold">{t}</div>
-                <div className="font-mono text-xs text-muted-foreground">{s}</div>
-              </div>
-            </div>
+            <FloatingCard key={t} icon={I} title={t} subtitle={s} position={c} delay={d} />
           ))}
         </div>
       </div>
@@ -81,9 +80,11 @@ function Index() {
             <a key={n} href="#" className={`rounded-full px-4 py-1.5 text-sm transition-colors ${i === 0 ? "bg-primary/20 text-primary-glow" : "text-muted-foreground hover:text-foreground"}`}>{n}</a>
           ))}
         </nav>
+        <div className="flex items-center gap-3"><ThemeToggle />
         <a href="#" className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition hover:border-primary">
           <Download className="h-4 w-4" /> CV
         </a>
+        </div>
       </header>
 
       <section className="relative z-10 mx-auto flex min-h-[calc(100vh-88px)] max-w-7xl items-center px-6 pb-[42vh] lg:pb-16">
@@ -91,13 +92,10 @@ function Index() {
           <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs text-muted-foreground">
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary-glow" /> Disponible para nuevos proyectos
           </span>
-          <p className="mt-6 font-display text-xl text-muted-foreground md:text-2xl">
-            Hola, soy <span className="font-semibold text-primary-glow">Ray</span> 👋
+          <p className="hero-greeting mt-6 font-display text-xl text-muted-foreground md:text-2xl">
+            {theme === "hacker" && <span aria-hidden="true">&gt; </span>}Hola, soy <span className="font-semibold text-primary-glow">Ray</span>{theme === "hacker" ? <span className="terminal-cursor">_</span> : " 👋"}
           </p>
-          <h1 className="mt-2 font-display text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
-            <span className="text-gradient">Full-Stack</span>
-            <br />Developer
-          </h1>
+          <HeroTitle />
           <p className="mt-6 max-w-lg text-lg text-muted-foreground">
             Convierto ideas en productos web rápidos, limpios y escalables — del diseño de la interfaz hasta el servidor.
           </p>

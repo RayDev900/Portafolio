@@ -32,24 +32,28 @@ export function ParticleField() {
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-        if (d < 120) { p.x += dx / d; p.y += dy / d; }
+        if (d > 0 && d < 120) { p.x += dx / d; p.y += dy / d; }
         ctx.globalAlpha = 0.7;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
       for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-        const a = pts[i]!, b = pts[j]!, d = Math.hypot(a.x - b.x, a.y - b.y);
+        const a = pts[i], b = pts[j];
+        if (!a || !b) continue;
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < 130) {
           ctx.globalAlpha = (1 - d / 130) * 0.25; ctx.lineWidth = 0.6;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
-      raf = requestAnimationFrame(tick);
+      if (!document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) raf = requestAnimationFrame(tick);
     };
     const move = (e: MouseEvent) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
     resize(); tick();
+    const visibility = () => { cancelAnimationFrame(raf); if (!document.hidden) tick(); };
+    document.addEventListener("visibilitychange", visibility);
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", move);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("mousemove", move); };
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", visibility); window.removeEventListener("resize", resize); window.removeEventListener("mousemove", move); };
   }, []);
   return <canvas ref={ref} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden />;
 }
