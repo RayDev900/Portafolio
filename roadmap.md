@@ -3,3 +3,10 @@
 - [x] Integrar avatar transparente, lluvia Matrix y efectos del hero.
 - [x] Verificar ambos modos, móvil, teclado y movimiento reducido.
 - [x] Entregar código completo y guardar los cambios.
+
+# RayDev — sección Sobre mí
+- [x] Crear la sección "Sobre mí" bajo el hero, con bio, qué hago y cómo trabajo.
+- [x] Que funcione en modo Dev y Hacker, sin dependencias nuevas.
+- [x] Enlazar el menú y el CTA del hero a la sección.
+- [ ] Reemplazar el contenido inventado cuando Ray dé su bio real.
+- [ ] Secciones pendientes: Proyectos, Stack, Contacto.
