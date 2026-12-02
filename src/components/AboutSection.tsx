@@ -185,8 +185,16 @@ export function AboutSection() {
                   hechas antes que una lista larga a medias.
                 </p>
                 <p>
-                  Ahora busco equipos y clientes con ideas claras —o con ganas de aclararlas— a los
-                  que les importe la calidad del resultado final.
+                  Trabajo como freelance con personas y negocios que quieren una web o herramienta a
+                  medida, con la idea clara o con ganas de aclararla. Si tienes un proyecto en
+                  mente, escríbeme a{" "}
+                  <a
+                    href="mailto:hola@raydev.com"
+                    className="font-medium text-foreground underline underline-offset-4"
+                  >
+                    hola@raydev.com
+                  </a>{" "}
+                  y lo hablamos.
                 </p>
               </div>
             </Reveal>

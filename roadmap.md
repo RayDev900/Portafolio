@@ -10,7 +10,7 @@
 - [x] Crear la sección "Sobre mí" bajo el hero, con bio, qué hago y cómo trabajo.
 - [x] Que funcione en modo Dev y Hacker, sin dependencias nuevas.
 - [x] Enlazar el menú y el CTA del hero a la sección.
-- [ ] Reemplazar el contenido inventado cuando Ray dé su bio real.
+- [x] Reemplazar el contenido inventado cuando Ray dé su bio real.
 
 # RayDev — optimización y despliegue
 

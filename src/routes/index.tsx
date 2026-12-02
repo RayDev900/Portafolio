@@ -72,9 +72,9 @@ function Logo() {
 }
 
 const badges = [
-  { I: Code2, t: "Frontend", s: "React · TS", c: "left-[2%] top-[22%]", d: "0s" },
-  { I: Server, t: "Backend", s: "Node · APIs", c: "right-[6%] top-[42%]", d: "1.4s" },
-  { I: Database, t: "Datos", s: "SQL · Cloud", c: "left-[-6%] bottom-[26%]", d: "2.8s" },
+  { I: Code2, t: "Frontend", s: "React · TailwindCSS", c: "left-[2%] top-[22%]", d: "0s" },
+  { I: Server, t: "Backend", s: "Node · Express", c: "right-[6%] top-[42%]", d: "1.4s" },
+  { I: Database, t: "Datos", s: "SQL · PostgreSQL", c: "left-[-6%] bottom-[26%]", d: "2.8s" },
 ];
 
 function Index() {
@@ -184,8 +184,7 @@ function Index() {
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-border pt-6">
             {[
-              ["3+", "Años de experiencia"],
-              ["20+", "Proyectos"],
+              ["Mejora continua", "Aprender y evolucionar constantemente."],
               ["100%", "Compromiso"],
             ].map(([v, l]) => (
               <div key={l}>
