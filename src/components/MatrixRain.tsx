@@ -12,13 +12,19 @@ export function MatrixRain() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     type Column = { x: number; y: number; speed: number; opacity: number; glyphs: string[] };
     let columns: Column[] = [];
-    let width = 0, height = 0, frame = 0, previous = 0;
-    let bright = "", green = "";
+    let width = 0,
+      height = 0,
+      frame = 0,
+      previous = 0;
+    let bright = "",
+      green = "";
     const randomGlyph = () => characters.charAt(Math.floor(Math.random() * characters.length));
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = canvas.clientWidth; height = canvas.clientHeight;
-      canvas.width = width * dpr; canvas.height = height * dpr;
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const style = getComputedStyle(document.documentElement);
       green = style.getPropertyValue("--primary").trim();
@@ -30,7 +36,13 @@ export function MatrixRain() {
           const word = words[Math.floor(Math.random() * words.length)] ?? "SQL";
           glyphs.splice(3, word.length, ...word);
         }
-        return { x: index * spacing, y: Math.random() * (height + 500), speed: 0.6 + Math.random() * 1.4, opacity: 0.22 + Math.random() * 0.3, glyphs };
+        return {
+          x: index * spacing,
+          y: Math.random() * (height + 500),
+          speed: 0.6 + Math.random() * 1.4,
+          opacity: 0.22 + Math.random() * 0.3,
+          glyphs,
+        };
       });
       draw(0);
     };
@@ -63,14 +75,23 @@ export function MatrixRain() {
     };
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    resize(); resume();
+    resize();
+    resume();
     document.addEventListener("visibilitychange", resume);
     reduced.addEventListener("change", resume);
     return () => {
-      cancelAnimationFrame(frame); observer.disconnect();
+      cancelAnimationFrame(frame);
+      observer.disconnect();
       document.removeEventListener("visibilitychange", resume);
       reduced.removeEventListener("change", resume);
     };
   }, []);
-  return <canvas ref={ref} data-background="matrix" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={ref}
+      data-background="matrix"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      aria-hidden="true"
+    />
+  );
 }

@@ -1,0 +1,97 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  background: var(--background);
+  overflow: hidden;
+}
+
+/* Rejilla de 60 x 60 px con el color primario del tema activo. */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--primary) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--primary) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 60px 60px;
+}
+
+/* Resplandor radial detrás del logo, como en el hero. */
+.section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 80% 90% at 72% 52%,
+    color-mix(in oklab, var(--primary) 12%, var(--background)) 0%,
+    var(--background) 78%
+  );
+  pointer-events: none;
+}
+
+.ring,
+.ringInner {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--primary) 10%, transparent);
+  pointer-events: none;
+}
+
+.ring {
+  width: 480px;
+  height: 480px;
+}
+
+.ringInner {
+  width: 320px;
+  height: 320px;
+  border-color: color-mix(in oklab, var(--primary) 6%, transparent);
+}
+
+.logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: clamp(280px, 58vw, 620px);
+  max-width: 84vw;
+  height: auto;
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .ring {
+    width: 320px;
+    height: 320px;
+  }
+
+  .ringInner {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 500px) {
+  .logo {
+    width: 84vw;
+  }
+}
