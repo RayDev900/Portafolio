@@ -16,7 +16,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import { HeroAvatar } from "@/components/HeroAvatar";
 import { FloatingCard } from "@/components/FloatingCard";
 import { HeroTitle } from "@/components/HeroTitle";
-import AboutSection from "@/components/AboutSection";
+import { AboutSection } from "@/components/AboutSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import StackSection from "@/components/StackSection";
 import ProcessSection from "@/components/ProcessSection";

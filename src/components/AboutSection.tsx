@@ -1,241 +1,231 @@
-import { Code2, Database, Server, type LucideIcon } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
+import { Code2, Database, Rocket, Server, type LucideIcon } from "lucide-react";
+import portrait from "@/assets/ray-portrait.png.asset.json";
+import hacker from "@/assets/hacker-avatar.png.asset.json";
+import { useTheme } from "@/components/ThemeProvider";
+import { useInView } from "@/hooks/use-in-view";
+import { cn } from "@/lib/utils";
 
-type Stat = { value: string; label: string };
-type Skill = { icon: LucideIcon; title: string; text: string; tags: string[] };
-type Step = { date: string; title: string; text: string };
-
-const stats: Stat[] = [
-  { value: "3+", label: "Años de experiencia" },
-  { value: "20+", label: "Proyectos" },
-  { value: "100%", label: "Compromiso" },
-];
-
-const skills: Skill[] = [
+const services: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Code2,
-    title: "Frontend",
-    text: "Interfaces rápidas, accesibles y con atención al detalle.",
-    tags: ["React", "TS", "Tailwind"],
+    title: "Interfaces rápidas",
+    text: "React y TypeScript, con diseños limpios, accesibles y listos para cualquier pantalla.",
   },
   {
     icon: Server,
-    title: "Backend",
-    text: "APIs seguras y mantenibles, listas para escalar.",
-    tags: ["Node", "REST", "Auth"],
+    title: "APIs y backend",
+    text: "Node, endpoints claros y la lógica donde debe estar, no en el navegador.",
   },
   {
     icon: Database,
-    title: "Datos",
-    text: "Modelado, consultas eficientes y despliegue en la nube.",
-    tags: ["SQL", "Cloud", "Git"],
+    title: "Datos y nube",
+    text: "Modelos, migraciones y despliegues que siguen funcionando el día después.",
+  },
+  {
+    icon: Rocket,
+    title: "De la idea al producto",
+    text: "Prototipo, decisión técnica y lanzamiento con un mismo criterio de calidad.",
   },
 ];
 
-const timeline: Step[] = [
-  {
-    date: "2024 — Actualidad",
-    title: "Full-Stack Developer",
-    text: "Proyectos web completos, del diseño al despliegue.",
-  },
-  {
-    date: "2023",
-    title: "Desarrollador Frontend",
-    text: "Interfaces con React y consumo de APIs.",
-  },
-  {
-    date: "2022",
-    title: "Inicio en programación",
-    text: "Primeros proyectos y fundamentos de la web.",
-  },
-];
+const steps = [
+  ["01", "Entender", "Preguntar antes de escribir: qué problema resuelve y para quién."],
+  ["02", "Diseñar", "Pantallas y datos primero, para no descubrir el problema al final."],
+  ["03", "Construir", "Código legible y probado, con el stack que el proyecto necesita."],
+  ["04", "Lanzar", "Despliegue, medidas y ajustes; y que cualquiera pueda mantenerlo."],
+] as const;
 
-// Tokens semánticos: el mismo componente cambia de paleta con data-theme.
-const card = "rounded-[18px] border border-border bg-card/85 backdrop-blur-md";
-const iconBox = "grid place-items-center rounded-[10px] bg-primary/15 text-primary-glow";
-const chipPos = ["top-2 left-0", "top-[46%] right-0 md:-right-2.5", "bottom-2 left-2.5"];
+function Reveal({
+  inView,
+  delay = 0,
+  className,
+  children,
+}: {
+  inView: boolean;
+  delay?: number;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={cn("reveal", inView && "is-visible", className)}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
 
-export default function AboutSection() {
+export function AboutSection() {
   const { theme } = useTheme();
-  const hacker = theme === "hacker";
+  const { ref, inView } = useInView<HTMLDivElement>();
 
   return (
     <section
       id="sobre-mi"
-      className="relative mx-auto max-w-[1120px] px-5 py-16 text-foreground md:px-6 md:py-24"
+      className="hero-shell relative scroll-mt-24 overflow-hidden border-t border-border bg-background py-24 md:py-32"
     >
-      {/* Fondos: solo cambia la capa visible según el tema, como en el hero. */}
+      <div className="bg-grid absolute inset-0 opacity-70" aria-hidden="true" />
       <div
+        className="dev-light absolute -left-32 top-1/3 h-[520px] w-[520px] rounded-full bg-primary/15 blur-[150px]"
         aria-hidden="true"
-        className="dev-light pointer-events-none absolute -top-24 left-1/2 -z-10 h-80 w-[38rem] -translate-x-1/2 rounded-full bg-primary/20 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="hacker-radial pointer-events-none absolute inset-0 -z-10"
-      />
-      <div
-        aria-hidden="true"
-        className="hacker-scanlines pointer-events-none absolute inset-0 -z-10"
       />
 
-      <span className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-xs text-muted-foreground">
-        <i className="size-[7px] rounded-full bg-primary-glow shadow-glow" /> 01 · sobre mí
-        {hacker && (
-          <span className="terminal-cursor" aria-hidden="true">
-            _
+      <div ref={ref} className="relative mx-auto max-w-7xl px-6">
+        <Reveal inView={inView}>
+          <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.32em] text-primary-glow">
+            <span className="h-px w-8 bg-primary/60" /> 01 — Sobre mí
           </span>
-        )}
-      </span>
+          <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.06] tracking-tight md:text-6xl">
+            Hago que las ideas <span className="text-gradient">se vuelvan producto</span>
+          </h2>
+        </Reveal>
 
-      <h2 className="mb-6 mt-5 text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.05] tracking-tight">
-        {hacker && (
-          <span className="text-primary-glow" aria-hidden="true">
-            &gt;{" "}
-          </span>
-        )}
-        Desarrollo con <span className="text-primary-glow">propósito</span>,<br />
-        no solo con código.
-      </h2>
-
-      <div className="grid items-start gap-14 md:grid-cols-[1.1fr_0.9fr]">
-        {/* Texto */}
-        <div className="space-y-4 text-lg text-muted-foreground [&_b]:font-medium [&_b]:text-foreground">
-          <p>
-            Soy <b>Ray</b>, desarrollador Full-Stack apasionado por convertir ideas en productos web{" "}
-            <b>rápidos, limpios y escalables</b>.
-          </p>
-          <p>
-            Trabajo de punta a punta: diseño la interfaz con <b>React y TypeScript</b>, construyo
-            APIs con <b>Node</b> y estructuro los datos en <b>SQL y la nube</b>. Me importa el
-            detalle visual tanto como el rendimiento.
-          </p>
-          <p>
-            Cuando no estoy programando, estoy aprendiendo algo nuevo o puliendo mis proyectos
-            personales.
-          </p>
-
-          <div className="!mt-8 flex gap-6 border-t border-border pt-6 md:gap-9">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <strong className="block text-3xl text-foreground">{s.value}</strong>
-                <small className="text-sm">{s.label}</small>
+        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* --- tarjeta de código --- */}
+          <Reveal inView={inView} delay={120} className="lg:col-span-5">
+            <div className="about-card glass overflow-hidden rounded-2xl">
+              <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
+                <span className="h-2.5 w-2.5 rounded-full bg-primary-glow/80" />
+                <span className="ml-2 font-mono text-xs text-muted-foreground">about-me.ts</span>
               </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-3 pt-2 text-[0.95rem]">
-            <a
-              href="#contacto"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground shadow-glow transition hover:-translate-y-0.5 hover:bg-primary-glow"
-            >
-              Trabajemos juntos →
-            </a>
-            <a
-              href="/cv.pdf"
-              download
-              className="glass inline-flex items-center rounded-full px-6 py-3.5 font-medium transition hover:-translate-y-0.5 hover:border-primary"
-            >
-              Descargar CV
-            </a>
-          </div>
-        </div>
-
-        {/* Visual */}
-        <div className="relative grid min-h-[440px] place-items-center">
-          <div className="absolute size-[300px] rounded-full border border-border shadow-glow md:size-[380px]" />
-
-          <div className={`${card} relative w-[260px] px-8 py-9 text-center`}>
-            <div className="relative mx-auto mb-[18px] size-[92px]">
-              <img
-                src="/avatar.png"
-                alt={hacker ? "" : "Ray, desarrollador Full-Stack"}
-                aria-hidden={hacker}
-                loading="lazy"
-                decoding="async"
-                className="avatar-layer avatar-dev absolute inset-0 size-full rounded-3xl object-contain object-bottom"
-              />
-              <img
-                src="/hacker-avatar.png"
-                alt={hacker ? "Ray en modo hacker" : ""}
-                aria-hidden={!hacker}
-                loading="lazy"
-                decoding="async"
-                className="avatar-layer avatar-dark absolute inset-0 size-full rounded-3xl object-contain object-bottom"
-              />
-            </div>
-            <h3 className="text-2xl font-bold">Ray</h3>
-            <p className="mb-[18px] mt-1 font-mono text-sm text-primary-glow">
-              Full-Stack Developer
-            </p>
-            <div className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
-              <i className="size-[7px] rounded-full bg-primary-glow" /> Disponible para nuevos
-              proyectos
-            </div>
-          </div>
-
-          {skills.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <div
-                key={s.title}
-                className={`${card} ${chipPos[i]} absolute flex animate-float items-center gap-3 px-4 py-3 text-sm font-medium motion-reduce:animate-none`}
-                style={{ animationDelay: `${-i * 1.5}s` }}
-              >
-                <span className={`${iconBox} size-[38px]`}>
-                  <Icon className="size-4" aria-hidden="true" />
+              <code className="block overflow-x-auto p-5 font-mono text-[13px] leading-relaxed">
+                <span className="block text-code-comment">
+                  // about-me.ts — quién soy, en corto
                 </span>
-                <div>
-                  {s.title}
-                  <small className="block font-mono text-[11px] font-normal text-muted-foreground">
-                    {s.tags.slice(0, 2).join(" · ")}
-                  </small>
+                <span className="block">
+                  <span className="text-code-key">const</span>{" "}
+                  <span className="text-foreground">ray</span>{" "}
+                  <span className="text-muted-foreground">=</span>{" "}
+                  <span className="text-muted-foreground">{"{"}</span>
+                </span>
+                <span className="block pl-5">
+                  <span className="text-code-key">rol</span>
+                  <span className="text-muted-foreground">:</span>{" "}
+                  <span className="text-code-string">"Full-Stack Developer"</span>
+                  <span className="text-muted-foreground">,</span>
+                </span>
+                <span className="block pl-5">
+                  <span className="text-code-key">años</span>
+                  <span className="text-muted-foreground">:</span>{" "}
+                  <span className="text-code-number">3</span>
+                  <span className="text-muted-foreground">,</span>
+                </span>
+                <span className="block pl-5">
+                  <span className="text-code-key">stack</span>
+                  <span className="text-muted-foreground">:</span>{" "}
+                  <span className="text-muted-foreground">[</span>
+                  <span className="text-code-string">"React"</span>
+                  <span className="text-muted-foreground">,</span>{" "}
+                  <span className="text-code-string">"TypeScript"</span>
+                  <span className="text-muted-foreground">,</span>
+                </span>
+                <span className="block pl-10">
+                  <span className="text-code-string">"Node"</span>
+                  <span className="text-muted-foreground">,</span>{" "}
+                  <span className="text-code-string">"SQL"</span>
+                  <span className="text-muted-foreground">],</span>
+                </span>
+                <span className="block pl-5">
+                  <span className="text-code-key">foco</span>
+                  <span className="text-muted-foreground">:</span>{" "}
+                  <span className="text-code-string">"producto que se mantiene"</span>
+                  <span className="text-muted-foreground">,</span>
+                </span>
+                <span className="block pl-5">
+                  <span className="text-code-key">disponible</span>
+                  <span className="text-muted-foreground">:</span>{" "}
+                  <span className="text-code-key">true</span>
+                  <span className="text-muted-foreground">,</span>
+                </span>
+                <span className="block">
+                  <span className="text-muted-foreground">{"}"}</span>
+                  <span className="text-muted-foreground">;</span>
+                </span>
+                <span className="mt-3 block text-code-comment">
+                  // el resto, lo contamos tomando un café
+                </span>
+                <span className="block text-code-key">
+                  export default <span className="terminal-cursor">ray</span>
+                </span>
+              </code>
+            </div>
+
+            <div className="mt-6 flex items-center gap-4 rounded-2xl border border-border bg-card/40 p-4">
+              <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full ring-2 ring-primary/40">
+                <img
+                  src={theme === "hacker" ? hacker.url : portrait.url}
+                  alt={theme === "hacker" ? "Ray en modo hacker" : "Retrato de Ray"}
+                  className="h-full w-full object-cover object-[50%_16%]"
+                />
+              </span>
+              <div>
+                <div className="font-display text-sm font-semibold">Ray · Full-Stack Developer</div>
+                <div className="font-mono text-xs text-muted-foreground">
+                  es / en · remoto · responde en 24 h
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </div>
+            </div>
+          </Reveal>
 
-      {/* Tarjetas de habilidades */}
-      <div className="mt-16 grid gap-4 md:grid-cols-3">
-        {skills.map((s) => {
-          const Icon = s.icon;
-          return (
-            <div key={s.title} className={`${card} p-6`}>
-              <span className={`${iconBox} mb-4 size-[42px]`}>
-                <Icon className="size-[18px]" aria-hidden="true" />
-              </span>
-              <h3 className="mb-1.5 text-lg font-semibold">{s.title}</h3>
-              <p className="text-[0.95rem] text-muted-foreground">{s.text}</p>
-              <div className="mt-3.5 flex flex-wrap gap-2">
-                {s.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-lg border border-border px-2.5 py-1 font-mono text-[11.5px] text-primary-glow"
+          {/* --- bio, qué hago y cómo trabajo --- */}
+          <div className="lg:col-span-7">
+            <Reveal inView={inView} delay={200}>
+              <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+                <p>
+                  Soy <span className="font-medium text-foreground">Ray</span>. Empecé tocando CSS
+                  para personalizar páginas y terminé montando APIs, bases de datos y despliegues.
+                  Hoy trabajo en las dos mitades del producto: la que se ve y la que sostiene.
+                </p>
+                <p>
+                  Me gusta el código legible, las interfaces que no necesitan manual y los proyectos
+                  que se pueden mantener dentro de un año sin miedo. Prefiero menos funciones mejor
+                  hechas antes que una lista larga a medias.
+                </p>
+                <p>
+                  Ahora busco equipos y clientes con ideas claras —o con ganas de aclararlas— a los
+                  que les importe la calidad del resultado final.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal inView={inView} delay={300} className="mt-10">
+              <h3 className="font-mono text-xs uppercase tracking-[0.28em] text-muted-foreground">
+                Qué hago
+              </h3>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {services.map(({ icon: Icon, title, text }) => (
+                  <div
+                    key={title}
+                    className="glass group rounded-2xl p-5 transition-colors hover:border-primary/60"
                   >
-                    {t}
-                  </span>
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/15 text-primary-glow transition-colors group-hover:bg-primary/25">
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+                    <div className="mt-4 font-display text-base font-semibold">{title}</div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  </div>
                 ))}
               </div>
-            </div>
-          );
-        })}
-      </div>
+            </Reveal>
 
-      {/* Recorrido */}
-      <div className="mt-16">
-        <h3 className="mb-6 text-xl font-semibold">Mi recorrido</h3>
-        <div className="ml-1.5 border-l border-border">
-          {timeline.map((t) => (
-            <div
-              key={t.title}
-              className="relative pb-7 pl-7 before:absolute before:-left-[5px] before:top-1.5 before:size-[9px] before:rounded-full before:bg-primary before:shadow-glow before:content-['']"
-            >
-              <time className="font-mono text-xs text-primary-glow">{t.date}</time>
-              <h4 className="mb-1 mt-0.5 text-[1.05rem] font-medium">{t.title}</h4>
-              <p className="text-[0.95rem] text-muted-foreground">{t.text}</p>
-            </div>
-          ))}
+            <Reveal inView={inView} delay={400} className="mt-10">
+              <h3 className="font-mono text-xs uppercase tracking-[0.28em] text-muted-foreground">
+                Cómo trabajo
+              </h3>
+              <ol className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                {steps.map(([n, title, text]) => (
+                  <li key={n} className="border-l border-border pl-4">
+                    <span className="font-mono text-xs text-primary-glow">{n}</span>
+                    <div className="font-display text-base font-semibold">{title}</div>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>
