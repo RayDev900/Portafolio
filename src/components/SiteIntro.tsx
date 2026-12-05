@@ -4,9 +4,32 @@ import styles from "./SiteIntro.module.css";
 
 type Phase = "visible" | "leaving" | "done";
 
-/** Muestra el loader una vez y desbloquea el sitio cuando termina. */
+const INTRO_KEY = "raydev-intro-seen";
+
+/** Muestra el loader una vez por sesión y desbloquea el sitio cuando termina. */
 export function SiteIntro({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>("visible");
+
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(INTRO_KEY) === "1") {
+        setPhase("done");
+        return;
+      }
+    } catch {
+      /* Storage may be disabled. */
+    }
+  }, []);
+
+  useEffect(() => {
+    if (phase === "done") {
+      try {
+        window.sessionStorage.setItem(INTRO_KEY, "1");
+      } catch {
+        /* Storage may be disabled. */
+      }
+    }
+  }, [phase]);
 
   useEffect(() => {
     if (phase === "done") return;

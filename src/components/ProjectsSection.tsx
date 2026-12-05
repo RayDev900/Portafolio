@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+
 import { useTheme } from "./ThemeProvider";
-import sgrImage from "../assets/sgr-img.jpg";
-import landingImage from "../assets/landing-img.jpg";
-import ecommerceImage from "../assets/ecommerce-img.jpg";
+import { projects, type Project } from "@/data/projects";
 
 /*
  * Sección "Proyectos" — slider con animaciones profesionales para marca oscura/tecnológica.
@@ -10,46 +10,6 @@ import ecommerceImage from "../assets/ecommerce-img.jpg";
  * - Solo propiedades baratas: transform, opacity, scale. Nada de layout animation.
  * - Sin dependencias nuevas.
  */
-
-type Project = {
-  id: string;
-  title: string;
-  description: string;
-  stack: string[];
-  image: string;
-  liveUrl: string;
-  repoUrl: string;
-};
-
-const projects: Project[] = [
-  {
-    id: "sgr-fullstack",
-    title: "Sistema de gestión de reservas",
-    description: "Sistema completo de reservas con panel de administración y base de datos.",
-    stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
-    image: sgrImage,
-    liveUrl: "https://sgr-full-stack.vercel.app/",
-    repoUrl: "https://github.com/RayDev900/SGR-full-stack",
-  },
-  {
-    id: "landing page",
-    title: "Landing Page",
-    description: "Sitio para una clinica, optimizado en velocidad y accesibilidad.",
-    stack: ["HTML", "Tailwind CSS", "Vercel"],
-    image: landingImage,
-    liveUrl: "https://landing-tailwind-e2mg.vercel.app/",
-    repoUrl: "https://github.com/RayDev900/landing-tailwind",
-  },
-  {
-    id: "ecommerce",
-    title: "Tienda Ecommerce",
-    description: "Tienda de tecnología con catálogo de componentes, ofertas y carrito de compras.",
-    stack: ["React", "TypeScript", "Tailwind CSS"],
-    image: ecommerceImage,
-    liveUrl: "https://e-commerce-virid-three-71.vercel.app/",
-    repoUrl: "https://github.com/RayDev900/E-commerce",
-  },
-];
 
 const TOTAL = projects.length;
 
@@ -360,6 +320,16 @@ function ProjectContent({
           >
             <IconGithub className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1 group-hover:translate-y-1" />
           </a>
+          <Link
+            to="/proyectos/$slug"
+            params={{ slug: project.id }}
+            aria-label={`Ver detalles de ${project.title}`}
+            className={`inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 font-mono text-xs text-foreground transition hover:border-primary hover:text-primary-glow ${
+              !hacker ? "border-[#1c2742] bg-[#0e1426]/60 hover:border-[#3b82f6]" : ""
+            }`}
+          >
+            Ver detalle <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </div>
@@ -794,6 +764,14 @@ function ProjectCard({
           >
             <IconGithub className="h-4 w-4" />
           </a>
+          <Link
+            to="/proyectos/$slug"
+            params={{ slug: project.id }}
+            aria-label={`Ver detalles de ${project.title}`}
+            className={`grid size-10 place-items-center rounded-lg border border-border bg-card/60 font-mono text-xs text-primary-glow transition-all duration-200 hover:border-primary hover:shadow-glow ${!hacker ? "border-[#1c2742] hover:border-[#3b82f6]" : ""}`}
+          >
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </article>

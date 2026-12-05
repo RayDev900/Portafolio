@@ -158,6 +158,10 @@ export function AboutSection() {
                 <img
                   src={theme === "hacker" ? hacker.url : portrait.url}
                   alt={theme === "hacker" ? "Ray en modo hacker" : "Retrato de Ray"}
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-[50%_16%]"
                 />
               </span>
@@ -175,12 +179,22 @@ export function AboutSection() {
             <Reveal inView={inView} delay={200}>
               <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
                 <p>
-                  Soy <span className="font-medium text-foreground">Ray</span>.Todo empezó con una idea: quería crear mi propio videojuego. Nunca lo terminé como lo imaginaba, pero en el camino aprendí HTML, CSS y Python, y descubrí que lo que más me enganchaba no era el juego, sino ver una idea convertirse en algo que otras personas pueden usar.                </p>
-                <p>
-                  Hoy soy desarrollador web y trabajo con React, Node.js, Python, SQL y  Tailwind CSS . Me gusta entender bien el problema antes de escribir código, y cuidar tanto cómo funciona un producto como cómo se siente al usarlo: que sea claro, que cada detalle visual tenga sentido y que pueda crecer sin romperse.
+                  Soy <span className="font-medium text-foreground">Ray</span>.Todo empezó con una
+                  idea: quería crear mi propio videojuego. Nunca lo terminé como lo imaginaba, pero
+                  en el camino aprendí HTML, CSS y Python, y descubrí que lo que más me enganchaba
+                  no era el juego, sino ver una idea convertirse en algo que otras personas pueden
+                  usar.{" "}
                 </p>
                 <p>
-                 Trabajo con personas y pequeños negocios que tienen una idea o un proceso que mejorar y necesitan a alguien que lo convierta en una web o aplicación que funcione. Cuéntame qué necesitas: {" "}
+                  Hoy soy desarrollador web y trabajo con React, Node.js, Python, SQL y Tailwind CSS
+                  . Me gusta entender bien el problema antes de escribir código, y cuidar tanto cómo
+                  funciona un producto como cómo se siente al usarlo: que sea claro, que cada
+                  detalle visual tenga sentido y que pueda crecer sin romperse.
+                </p>
+                <p>
+                  Trabajo con personas y pequeños negocios que tienen una idea o un proceso que
+                  mejorar y necesitan a alguien que lo convierta en una web o aplicación que
+                  funcione. Cuéntame qué necesitas:{" "}
                   <a
                     href="mailto:hola@raydev.com"
                     className="font-medium text-foreground underline underline-offset-4"

@@ -487,8 +487,16 @@ export default function StackSection() {
       `}</style>
 
       <div className="relative">
+        <span
+          className={`inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 font-mono text-xs text-muted-foreground ${
+            !hacker ? "border-[#1c2742] bg-[#0e1426]/60 text-[#8b97b5]" : ""
+          }`}
+        >
+          <span className="size-2 rounded-full bg-primary-glow shadow-glow" aria-hidden="true" />
+          03 · stack
+        </span>
         <h2
-          className={`max-w-4xl text-[clamp(2.25rem,7vw,4.5rem)] font-bold leading-[1.05] tracking-tight ${hacker ? "text-foreground" : "text-[#f1f5ff]"} sm:text-7xl`}
+          className={`mt-6 max-w-4xl text-[clamp(2.25rem,7vw,4.5rem)] font-bold leading-[1.05] tracking-tight ${hacker ? "text-foreground" : "text-[#f1f5ff]"} sm:text-7xl`}
         >
           No colecciono logos. Mato{" "}
           <span
