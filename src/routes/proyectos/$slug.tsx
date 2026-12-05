@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { useTheme } from "@/components/ThemeProvider";
+import { TechLogo, techIdFromName } from "@/components/TechLogo";
 import { getNextProject, getProject } from "@/data/projects";
 
 export const Route = createFileRoute("/proyectos/$slug")({
@@ -221,15 +222,24 @@ function ProjectDetail() {
           <h2 id="stack-title" className="font-display text-3xl font-bold text-foreground">
             Stack utilizado
           </h2>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-border bg-card/60 px-4 py-2 font-mono text-xs text-primary-glow"
-              >
-                {tech}
-              </span>
-            ))}
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+            {project.stack.map((tech) => {
+              const logoId = techIdFromName(tech);
+              return (
+                <div key={tech} className="glass flex items-center gap-3 rounded-xl p-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary/15">
+                    {logoId ? (
+                      <TechLogo id={logoId} className="h-5 w-5" />
+                    ) : (
+                      <span className="font-mono text-xs text-primary-glow" aria-hidden="true">
+                        {tech.slice(0, 2)}
+                      </span>
+                    )}
+                  </span>
+                  <span className="font-mono text-xs text-foreground">{tech}</span>
+                </div>
+              );
+            })}
           </div>
         </section>
 
