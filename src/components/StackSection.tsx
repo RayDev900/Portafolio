@@ -4,12 +4,16 @@ import { useTheme } from "./ThemeProvider";
 /* ───────── Datos ───────── */
 
 type Lens = "reclutador" | "fundador" | "ingeniero";
+type Layer = "Frontend" | "Backend" | "Datos" | "Flujo" | "IA";
+type Category = "front" | "back" | "ia";
+type Filter = "all" | Category;
 type TechId =
   | "html"
   | "css"
   | "js"
   | "react"
   | "tailwind"
+  | "next"
   | "node"
   | "sql"
   | "python"
@@ -20,11 +24,26 @@ type TechId =
 interface Tech {
   id: TechId;
   name: string;
-  layer: string;
+  layer: Layer;
   rgb: string; // color de marca en RGB para brillos
   kills: string;
   lens: Record<Lens, string>;
 }
+
+const CATEGORIES: { id: Filter; label: string }[] = [
+  { id: "all", label: "Todos" },
+  { id: "front", label: "Frontend" },
+  { id: "back", label: "Backend" },
+  { id: "ia", label: "IA" },
+];
+
+const CATEGORY_BY_LAYER: Record<Layer, Category> = {
+  Frontend: "front",
+  Backend: "back",
+  Datos: "back",
+  Flujo: "back",
+  IA: "ia",
+};
 
 const LENSES: { id: Lens; label: string; tag: string }[] = [
   { id: "reclutador", label: "Reclutador", tag: "Lo domino" },
@@ -91,6 +110,18 @@ const TECHS: Tech[] = [
       reclutador: "Diseño consistente y rápido de iterar.",
       fundador: "Cambios visuales en minutos, no en sprints.",
       ingeniero: "Clases largas a cambio de estilos que no se pisan entre sí.",
+    },
+  },
+  {
+    id: "next",
+    name: "Next.js",
+    layer: "Frontend",
+    rgb: "255,255,255",
+    kills: "Páginas que tardan en aparecer",
+    lens: {
+      reclutador: "Renderizado híbrido y rutas claras, listo para producción.",
+      fundador: "Mejor carga inicial y SEO sin renunciar a React.",
+      ingeniero: "Server components donde aportan, cliente solo donde hace falta.",
     },
   },
   {
@@ -217,6 +248,12 @@ function Logo({ id, className = "h-10 w-10" }: { id: TechId; className?: string 
       return (
         <svg {...s} stroke="#38bdf8" strokeWidth="2">
           <path d="M2.5 9.5c1.1-3.2 3.3-4.3 6.3-3.4 1.9.6 3 2.7 6 2.7 1.7 0 3-.7 3.9-2M2.5 16c1.1-3.2 3.3-4.3 6.3-3.4 1.9.6 3 2.7 6 2.7 1.7 0 3-.7 3.9-2" />
+        </svg>
+      );
+    case "next":
+      return (
+        <svg {...s} fill="#ffffff" stroke="none">
+          <path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z" />
         </svg>
       );
     case "node":
@@ -421,6 +458,7 @@ export default function StackSection() {
   const { theme } = useTheme();
   const hacker = theme === "hacker";
   const [lens, setLens] = useState<Lens>("reclutador");
+  const [filter, setFilter] = useState<Filter>("all");
   const [phrase, setPhrase] = useState(0);
   const [gridRef, gridSeen] = useInView<HTMLDivElement>();
 
@@ -428,6 +466,10 @@ export default function StackSection() {
     const t = setInterval(() => setPhrase((p) => (p + 1) % PHRASES.length), 2600);
     return () => clearInterval(t);
   }, []);
+
+  const visibleTechs = TECHS.filter(
+    (tech) => filter === "all" || CATEGORY_BY_LAYER[tech.layer] === filter,
+  );
 
   return (
     <section
@@ -462,10 +504,37 @@ export default function StackSection() {
           </span>
         </h2>
 
+        <div role="group" aria-label="Filtrar por categoría" className="mt-8 flex flex-wrap gap-2">
+          {CATEGORIES.map((c) => {
+            const active = filter === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(c.id)}
+                className={`rounded-full border px-4 py-2 font-mono text-xs font-medium transition focus-visible:outline focus-visible:outline-2 ${
+                  hacker ? "focus-visible:outline-primary" : "focus-visible:outline-blue-400"
+                } ${
+                  active
+                    ? hacker
+                      ? "border-primary bg-primary text-primary-foreground shadow-glow"
+                      : "border-[#3b82f6] bg-[#3b82f6] text-[#060a14] shadow-[0_0_24px_rgba(59,130,246,0.6)]"
+                    : hacker
+                      ? "border-border bg-card/60 text-muted-foreground hover:border-primary hover:text-foreground"
+                      : "border-[#1c2742] bg-[#0e1426]/60 text-[#8b97b5] hover:border-[#3b82f6] hover:text-[#f1f5ff]"
+                }`}
+              >
+                {c.label}
+              </button>
+            );
+          })}
+        </div>
+
         <div
           role="group"
           aria-label="Perspectiva"
-          className={`mt-8 inline-flex rounded-full border p-1 ${
+          className={`mt-4 inline-flex rounded-full border p-1 ${
             hacker ? "border-border bg-card/60" : "border-[#1c2742] bg-[#0e1426]/60"
           }`}
         >
@@ -494,7 +563,7 @@ export default function StackSection() {
 
         {/* Tarjetas */}
         <div ref={gridRef} className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {TECHS.map((t, i) => (
+          {visibleTechs.map((t, i) => (
             <TechCard
               key={t.id}
               tech={t}
