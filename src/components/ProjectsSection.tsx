@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "./ThemeProvider";
+import sgrImage from "../assets/sgr-img.jpg";
+import landingImage from "../assets/landing-img.jpg";
+import ecommerceImage from "../assets/ecommerce-img.jpg";
 
 /*
  * Sección "Proyectos" — slider con animaciones profesionales para marca oscura/tecnológica.
@@ -20,32 +23,31 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: "ecommerce-dashboard",
-    title: "Dashboard de E-Commerce",
-    description: "Panel de analítica en tiempo real con métricas de ventas, inventario y clientes.",
+    id: "sgr-fullstack",
+    title: "Sistema de gestión de reservas",
+    description: "Sistema completo de reservas con panel de administración y base de datos.",
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
-    image: "https://images.unsplash.com/photo-1460925895917-afdbe82cdc85?w=1400&q=80",
+    image: sgrImage,
     liveUrl: "https://example.com/proyecto/dashboard",
     repoUrl: "https://github.com/raydev/dashboard",
   },
   {
-    id: "saas-landing",
-    title: "Landing Page SaaS",
-    description:
-      "Sitio de conversión para producto software, optimizado en velocidad y accesibilidad.",
-    stack: ["Next.js", "Tailwind CSS", "Vercel"],
-    image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1400&q=80",
+    id: "landing page",
+    title: "Landing Page",
+    description: "Sitio para una clinica, optimizado en velocidad y accesibilidad.",
+    stack: ["HTML", "Tailwind CSS", "Vercel"],
+    image: landingImage,
     liveUrl: "https://example.com/proyecto/saas",
     repoUrl: "https://github.com/raydev/saas-landing",
   },
   {
-    id: "task-api",
-    title: "API de Gestión de Tareas",
-    description: "API REST autenticada con endpoints de tareas, usuarios y reportes.",
-    stack: ["Node", "PostgreSQL", "Docker"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80",
-    liveUrl: "https://example.com/proyecto/api",
-    repoUrl: "https://github.com/raydev/task-api",
+    id: "ecommerce",
+    title: "Tienda Ecommerce",
+    description: "Tienda de tecnología con catálogo de componentes, ofertas y carrito de compras.",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    image: ecommerceImage,
+    liveUrl: "https://example.com/proyecto/ecommerce",
+    repoUrl: "https://github.com/raydev/ecommerce",
   },
 ];
 
@@ -176,7 +178,7 @@ function NavControls({
     : "size-10 rounded-[8px] bg-[#3b82f6] text-[#060a14] shadow-[0_0_28px_rgba(59,130,246,0.45)] flex items-center justify-center transition motion-reduce:duration-0 hover:bg-[#60a5fa] hover:shadow-[0_0_35px_rgba(59,130,246,0.6)]";
 
   return (
-    <div className="flex items-center gap-3 justify-center lg:justify-end relative mx-auto mt-6 z-20 lg:absolute lg:right-4 lg:bottom-4 lg:mx-0 lg:mt-0">
+    <div className="relative z-20 mt-4 flex items-center justify-center gap-3 lg:justify-end">
       <button
         type="button"
         onClick={onPrev}
@@ -188,7 +190,7 @@ function NavControls({
           className="h-5 w-5 transition-transform duration-200 group-hover:-translate-x-2"
         />
       </button>
-      <span className="font-mono text-xs text-muted-foreground">
+      <span className="min-w-[56px] text-center font-mono text-xs tabular-nums text-muted-foreground">
         {String(current + 1).padStart(2, "0")} / {String(TOTAL).padStart(2, "0")}
       </span>
       <button
@@ -621,7 +623,7 @@ export default function ProjectsSection() {
         {/* Imagen: móvil arriba · escritorio derecha (~55 %) */}
         <div
           ref={tiltRef}
-          className="order-1 lg:order-2 lg:col-span-7 relative group"
+          className="order-1 lg:order-2 lg:col-span-7 relative group self-start"
           onMouseDown={onMouseDown}
           onMouseMove={onMouseMove}
           onMouseUp={onMouseUp}
@@ -639,14 +641,14 @@ export default function ProjectsSection() {
           <div
             ref={imageWrapperRef}
             key={project.id}
-            className="relative overflow-hidden rounded-[24px]"
+            className="relative aspect-video w-full overflow-hidden rounded-[24px]"
           >
             <img
               src={project.image}
               alt={`Captura de ${project.title}`}
               loading="lazy"
               decoding="async"
-              className={`relative z-10 aspect-video object-cover border border-border transition-all duration-[700ms] ease-out ${hacker ? "shadow-glow" : "border-[#1c2742] shadow-[0_0_40px_rgba(59,130,246,0.25)]"} ${imageScale}`}
+              className={`relative z-10 h-full w-full object-cover border border-border transition-all duration-[700ms] ease-out ${hacker ? "shadow-glow" : "border-[#1c2742] shadow-[0_0_40px_rgba(59,130,246,0.25)]"} ${imageScale}`}
               style={{
                 transform: reduced
                   ? ""

@@ -9,22 +9,22 @@ const services: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Code2,
     title: "Interfaces rápidas",
-    text: "React y TypeScript, con diseños limpios, accesibles y listos para cualquier pantalla.",
+    text: "React y Tailwind CSS, con diseños limpios, accesibles y listos para cualquier pantalla.",
   },
   {
     icon: Server,
     title: "APIs y backend",
-    text: "Node, endpoints claros y la lógica donde debe estar, no en el navegador.",
+    text: "Express, endpoints claros y la lógica donde debe estar, no en el navegador.",
   },
   {
     icon: Database,
-    title: "Datos y nube",
+    title: "Datos y despliegues",
     text: "Modelos, migraciones y despliegues que siguen funcionando el día después.",
   },
   {
     icon: Rocket,
-    title: "De la idea al producto",
-    text: "Prototipo, decisión técnica y lanzamiento con un mismo criterio de calidad.",
+    title: "Desarrollo impulsado con IA",
+    text: "Claude, ChatGPT, OpenCode y otras herramientas de IA para acelerar el desarrollo y mejorar la calidad del código.",
   },
 ];
 
@@ -119,7 +119,7 @@ export function AboutSection() {
                   <span className="text-muted-foreground">[</span>
                   <span className="text-code-string">"React"</span>
                   <span className="text-muted-foreground">,</span>{" "}
-                  <span className="text-code-string">"TypeScript"</span>
+                  <span className="text-code-string">"Tailwind CSS"</span>
                   <span className="text-muted-foreground">,</span>
                 </span>
                 <span className="block pl-10">
@@ -175,19 +175,12 @@ export function AboutSection() {
             <Reveal inView={inView} delay={200}>
               <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
                 <p>
-                  Soy <span className="font-medium text-foreground">Ray</span>. Empecé tocando CSS
-                  para personalizar páginas y terminé montando APIs, bases de datos y despliegues.
-                  Hoy trabajo en las dos mitades del producto: la que se ve y la que sostiene.
+                  Soy <span className="font-medium text-foreground">Ray</span>.Todo empezó con una idea: quería crear mi propio videojuego. Nunca lo terminé como lo imaginaba, pero en el camino aprendí HTML, CSS y Python, y descubrí que lo que más me enganchaba no era el juego, sino ver una idea convertirse en algo que otras personas pueden usar.                </p>
+                <p>
+                  Hoy soy desarrollador web y trabajo con React, Node.js, Python, SQL y  Tailwind CSS . Me gusta entender bien el problema antes de escribir código, y cuidar tanto cómo funciona un producto como cómo se siente al usarlo: que sea claro, que cada detalle visual tenga sentido y que pueda crecer sin romperse.
                 </p>
                 <p>
-                  Me gusta el código legible, las interfaces que no necesitan manual y los proyectos
-                  que se pueden mantener dentro de un año sin miedo. Prefiero menos funciones mejor
-                  hechas antes que una lista larga a medias.
-                </p>
-                <p>
-                  Trabajo como freelance con personas y negocios que quieren una web o herramienta a
-                  medida, con la idea clara o con ganas de aclararla. Si tienes un proyecto en
-                  mente, escríbeme a{" "}
+                 Trabajo con personas y pequeños negocios que tienen una idea o un proceso que mejorar y necesitan a alguien que lo convierta en una web o aplicación que funcione. Cuéntame qué necesitas: {" "}
                   <a
                     href="mailto:hola@raydev.com"
                     className="font-medium text-foreground underline underline-offset-4"
