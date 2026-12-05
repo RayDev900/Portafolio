@@ -4,7 +4,7 @@ import { useTheme } from "./ThemeProvider";
 /* ───────── Datos ───────── */
 
 type Lens = "reclutador" | "fundador" | "ingeniero";
-type TechId = "react" | "ts" | "tailwind" | "node" | "sql" | "docker" | "cloud" | "git";
+type TechId = "react" | "tailwind" | "node" | "sql" | "python" | "git";
 
 interface Tech {
   id: TechId;
@@ -32,18 +32,6 @@ const TECHS: Tech[] = [
       reclutador: "Componentes reutilizables y estado bajo control.",
       fundador: "Pantallas rápidas que convierten más visitas en clientes.",
       ingeniero: "Más disciplina al diseñar componentes, a cambio de cero sorpresas.",
-    },
-  },
-  {
-    id: "ts",
-    name: "TypeScript",
-    layer: "Frontend",
-    rgb: "49,120,198",
-    kills: "Bugs que solo aparecen en producción",
-    lens: {
-      reclutador: "Código tipado de punta a punta.",
-      fundador: "Menos errores llegando a tus usuarios.",
-      ingeniero: "Escribir tipos cuesta una tarde. Depurar sin ellos cuesta semanas.",
     },
   },
   {
@@ -83,27 +71,15 @@ const TECHS: Tech[] = [
     },
   },
   {
-    id: "docker",
-    name: "Docker",
-    layer: "Infra",
-    rgb: "36,150,237",
-    kills: "El famoso en mi máquina funciona",
+    id: "python",
+    name: "Python",
+    layer: "Backend",
+    rgb: "55,118,171",
+    kills: "Tareas repetitivas que nadie quiere hacer",
     lens: {
-      reclutador: "Entornos reproducibles de desarrollo a producción.",
-      fundador: "Nuevos colaboradores productivos el primer día.",
-      ingeniero: "Imágenes pequeñas y capas cacheadas. Cada segundo de build cuenta.",
-    },
-  },
-  {
-    id: "cloud",
-    name: "Cloud",
-    layer: "Infra",
-    rgb: "255,153,0",
-    kills: "El servidor que cae el día del lanzamiento",
-    lens: {
-      reclutador: "Despliegues en la nube con escalado automático.",
-      fundador: "Tu producto aguanta el pico de usuarios sin drama.",
-      ingeniero: "Infraestructura declarada, no clics. Más trabajo inicial, menos sustos.",
+      reclutador: "Scripting y automatización con código claro y probado.",
+      fundador: "Automatizas procesos y ahorras horas cada semana.",
+      ingeniero: "Menos magia: scripts simples, documentados y fáciles de delegar.",
     },
   },
   {
@@ -148,17 +124,6 @@ function Logo({ id, className = "h-10 w-10" }: { id: TechId; className?: string 
           <circle cx="12" cy="12" r="1.7" fill="#61dafb" stroke="none" />
         </svg>
       );
-    case "ts":
-      return (
-        <svg {...s}>
-          <rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#3178c6" stroke="none" />
-          <path
-            d="M6.5 11h5.5M9.2 11v7M14.5 11.6c1.4-.8 3.2-.4 3.2.8 0 1.6-3.2 1.2-3.2 3 0 1.2 1.9 1.7 3.3.7"
-            stroke="#fff"
-            strokeWidth="1.7"
-          />
-        </svg>
-      );
     case "tailwind":
       return (
         <svg {...s} stroke="#38bdf8" strokeWidth="2">
@@ -179,25 +144,10 @@ function Logo({ id, className = "h-10 w-10" }: { id: TechId; className?: string 
           <path d="M4 5.5v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12" />
         </svg>
       );
-    case "docker":
+    case "python":
       return (
-        <svg {...s} stroke="#2496ed">
-          <path d="M2 12.5h17.5c1-.2 1.8-.8 2.3-1.7-1-.4-1.7-1.2-1.8-2.3-.8.4-1.6.5-2.3.3" />
-          <path d="M2 12.5c.4 4.2 3.5 6.5 8 6.5 5 0 8.3-2.6 9.5-6.5" />
-          <rect x="4.5" y="9" width="3" height="3" />
-          <rect x="8" y="9" width="3" height="3" />
-          <rect x="11.5" y="9" width="3" height="3" />
-          <rect x="8" y="5.5" width="3" height="3" />
-          <rect x="11.5" y="5.5" width="3" height="3" />
-        </svg>
-      );
-    case "cloud":
-      return (
-        <svg {...s} stroke="#ff9900">
-          <path
-            d="M7 18.5a4.5 4.5 0 01-.6-8.96A6 6 0 0118 9.8a4.4 4.4 0 01-1 8.7z"
-            fill="rgba(255,153,0,0.15)"
-          />
+        <svg {...s} fill="#3776ab" stroke="none">
+          <path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z" />
         </svg>
       );
     case "git":
