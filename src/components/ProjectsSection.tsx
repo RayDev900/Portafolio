@@ -28,8 +28,8 @@ const projects: Project[] = [
     description: "Sistema completo de reservas con panel de administración y base de datos.",
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
     image: sgrImage,
-    liveUrl: "https://example.com/proyecto/dashboard",
-    repoUrl: "https://github.com/raydev/dashboard",
+    liveUrl: "https://sgr-full-stack.vercel.app/",
+    repoUrl: "https://github.com/RayDev900/SGR-full-stack",
   },
   {
     id: "landing page",
@@ -37,8 +37,8 @@ const projects: Project[] = [
     description: "Sitio para una clinica, optimizado en velocidad y accesibilidad.",
     stack: ["HTML", "Tailwind CSS", "Vercel"],
     image: landingImage,
-    liveUrl: "https://example.com/proyecto/saas",
-    repoUrl: "https://github.com/raydev/saas-landing",
+    liveUrl: "https://landing-tailwind-e2mg.vercel.app/",
+    repoUrl: "https://github.com/RayDev900/landing-tailwind",
   },
   {
     id: "ecommerce",
@@ -46,8 +46,8 @@ const projects: Project[] = [
     description: "Tienda de tecnología con catálogo de componentes, ofertas y carrito de compras.",
     stack: ["React", "TypeScript", "Tailwind CSS"],
     image: ecommerceImage,
-    liveUrl: "https://example.com/proyecto/ecommerce",
-    repoUrl: "https://github.com/raydev/ecommerce",
+    liveUrl: "https://e-commerce-virid-three-71.vercel.app/",
+    repoUrl: "https://github.com/RayDev900/E-commerce",
   },
 ];
 
