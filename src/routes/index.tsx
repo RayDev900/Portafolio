@@ -1,14 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  Code2,
-  Database,
-  Server,
-} from "lucide-react";
+import { ArrowRight, Download, Linkedin, Mail, Code2, Database, Server } from "lucide-react";
 import { ParticleField } from "@/components/ParticleField";
 import { MatrixRain } from "@/components/MatrixRain";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -16,6 +7,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import { HeroAvatar } from "@/components/HeroAvatar";
 import { FloatingCard } from "@/components/FloatingCard";
 import { HeroTitle } from "@/components/HeroTitle";
+import { GithubLogo } from "@/components/GithubLogo";
 import { AboutSection } from "@/components/AboutSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import StackSection from "@/components/StackSection";
@@ -52,9 +44,13 @@ const nav = [
 ];
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/raydev", icon: Github },
-  { label: "LinkedIn", href: "https://linkedin.com/in/raydev", icon: Linkedin },
-  { label: "Correo", href: "mailto:hola@raydev.com", icon: Mail },
+  { label: "GitHub", href: "https://github.com/raydev", icon: <GithubLogo className="h-4 w-4" /> },
+  {
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/raydev",
+    icon: <Linkedin className="h-4 w-4" />,
+  },
+  { label: "Correo", href: "mailto:hola@raydev.com", icon: <Mail className="h-4 w-4" /> },
 ];
 
 function Logo() {
@@ -193,7 +189,7 @@ function Index() {
               </div>
             ))}
             <div className="ml-auto flex gap-2">
-              {socials.map(({ label, href, icon: Icon }) => (
+              {socials.map(({ label, href, icon }) => (
                 <a
                   key={label}
                   href={href}
@@ -202,7 +198,7 @@ function Index() {
                   rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="glass grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition hover:text-primary-glow"
                 >
-                  <Icon className="h-4 w-4" />
+                  {icon}
                 </a>
               ))}
             </div>

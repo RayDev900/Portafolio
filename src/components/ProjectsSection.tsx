@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { useTheme } from "./ThemeProvider";
+import { GithubLogo } from "@/components/GithubLogo";
 import { projects, type Project } from "@/data/projects";
 
 /*
@@ -51,22 +52,6 @@ function IconExternalLink({ className = "" }: { className?: string }) {
       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
       <polyline points="15 3 21 3 21 9" />
       <line x1="10" y1="14" x2="21" y2="3" />
-    </svg>
-  );
-}
-
-function IconGithub({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C-4.422 18.07 3.17 18.25 3.17 18.25c.053 0 .208 0 .237.099a.726.726 0 0 0 .272.071c.334.113.547.442.547.442c.418.609 1.04.773 1.376.617s.98-.196 1.32-.567c-.345-.325-.764-1.16-.28-1.439c1.112-.224 1.893-.33 2.438-.346.797-.239 1.29-.723 1.29-1.438 0-.264-.097-1.005-.15-1.457-.03-.071-.03-.141-.03-.141C7.8 8.597 7.16 7.31 7.16 7.31c-1.145-.415-2.167-1.39-2.167-1.39-1.218-.305-.664-.745.175-.807.435-.153.835-.145.835-.145c1.073.076 1.64.739 1.64 1.327 0 .338.135.647.321.873a1.37 1.37 0 0 0 .985.535c1.177.178 1.798.398 2.424.492s1.09-.241 1.33-.499c-.22-.6-.533-1.14-.88-1.584-0.97-0.436-1.826-0.693-2.09-0.988c0.175-0.246 0.39-0.538 0.67-0.841 0.054-0.116 0.092-0.236 0.092-0.362 0-0.85-0.572-1.548-1.432-1.951-0.462-0.139-0.91-0.216-1.424-0.194-0.511 0.022-0.994 0.145-1.268 0.441-0.274 0.297-0.421 0.659-0.421 1.029 0 0.422 0.145 0.826 0.397 1.115 0.298 0.349 0.69 0.577 1.133 0.688 0.019 0.257 0.098 0.491 0.216 0.669a1.12 1.12 0 0 0 0.697 0.404c0.398 0.088 0.803 0.059 1.195 0.028 0.791-0.062 1.593-0.191 2.348-0.416 0.113-0.05 0.227-0.108 0.341-0.163 0.398-0.216 0.781-0.475 1.117-0.776 0.727-0.636 1.307-1.349 1.741-2.106 0.421-0.744 0.615-1.573 0.615-2.448 0-0.873-0.287-1.691-0.812-2.326-0.526-0.636-1.267-0.997-2.07-1.196 0.657 0.113 1.295 0.323 1.946 0.627 0.225-0.271 0.364-0.585 0.364-0.932 0-0.644-0.352-1.171-0.943-1.391-0.591-0.221-1.289-0.344-2.003-0.344-0.951 0-1.809 0.256-2.504 0.677 0.743 0.166 1.323 0.493 1.666 0.887 0.343 0.393 0.572 0.853 0.691 1.335-0.024 0.062-0.052 0.122-0.081 0.182-0.297 0.547-0.927 0.89-1.632 0.89-0.044 0-0.087-0.006-0.131-0.015a0.73 0.73 0 0 0 -0.236 0.012c-0.157 0-0.312-0.018-0.464-0.051z" />
     </svg>
   );
 }
@@ -318,7 +303,7 @@ function ProjectContent({
               transitionDelay: "600ms",
             }}
           >
-            <IconGithub className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1 group-hover:translate-y-1" />
+            <GithubLogo className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1 group-hover:translate-y-1" />
           </a>
           <Link
             to="/proyectos/$slug"
@@ -762,7 +747,7 @@ function ProjectCard({
             aria-label="Ver repositorio en GitHub"
             className={`size-10 rounded-lg border border-border bg-card/60 text-muted-foreground flex items-center justify-center transition-all duration-200 hover:border-primary hover:text-primary hover:shadow-glow ${!hacker ? "border-[#1c2742] hover:border-[#3b82f6] hover:text-[#3b82f6]" : ""}`}
           >
-            <IconGithub className="h-4 w-4" />
+            <GithubLogo className="h-4 w-4" />
           </a>
           <Link
             to="/proyectos/$slug"

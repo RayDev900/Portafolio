@@ -1,9 +1,9 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useTheme } from "./ThemeProvider";
 import { TechLogo, type TechId } from "@/components/TechLogo";
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€ Datos â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────── Datos ───────── */
 
 type Lens = "reclutador" | "fundador" | "ingeniero";
 type Layer = "Frontend" | "Backend" | "Datos" | "Flujo" | "IA";
@@ -47,9 +47,9 @@ const TECHS: Tech[] = [
     rgb: "227,79,38",
     kills: "Estructuras que se rompen al cambiar de pantalla",
     lens: {
-      reclutador: "SemÃ¡ntica clara y accesible desde el primer elemento.",
-      fundador: "PÃ¡ginas que se indexan bien y cargan rÃ¡pido.",
-      ingeniero: "Menos divs por costumbre, mÃ¡s significado en cada etiqueta.",
+      reclutador: "Semántica clara y accesible desde el primer elemento.",
+      fundador: "Páginas que se indexan bien y cargan rápido.",
+      ingeniero: "Menos divs por costumbre, más significado en cada etiqueta.",
     },
   },
   {
@@ -59,9 +59,9 @@ const TECHS: Tech[] = [
     rgb: "21,114,182",
     kills: "Layouts que solo funcionan en tu pantalla",
     lens: {
-      reclutador: "MaquetaciÃ³n responsive y consistente en cualquier dispositivo.",
+      reclutador: "Maquetación responsive y consistente en cualquier dispositivo.",
       fundador: "Una web que se ve bien donde la vean tus clientes.",
-      ingeniero: "Flexbox y grid con intenciÃ³n, sin hacks de positioning.",
+      ingeniero: "Flexbox y grid con intención, sin hacks de positioning.",
     },
   },
   {
@@ -69,11 +69,11 @@ const TECHS: Tech[] = [
     name: "JavaScript",
     layer: "Frontend",
     rgb: "247,223,30",
-    kills: "Interacciones que se sienten frÃ¡giles",
+    kills: "Interacciones que se sienten frágiles",
     lens: {
       reclutador: "Comportamiento claro, predecible y testeable.",
       fundador: "Interacciones que ayudan a convertir, no a distraer.",
-      ingeniero: "Menos frameworks para lo que resuelve una funciÃ³n.",
+      ingeniero: "Menos frameworks para lo que resuelve una función.",
     },
   },
   {
@@ -84,8 +84,8 @@ const TECHS: Tech[] = [
     kills: "Interfaces que se sienten lentas",
     lens: {
       reclutador: "Componentes reutilizables y estado bajo control.",
-      fundador: "Pantallas rÃ¡pidas que convierten mÃ¡s visitas en clientes.",
-      ingeniero: "MÃ¡s disciplina al diseÃ±ar componentes, a cambio de cero sorpresas.",
+      fundador: "Pantallas rápidas que convierten más visitas en clientes.",
+      ingeniero: "Más disciplina al diseñar componentes, a cambio de cero sorpresas.",
     },
   },
   {
@@ -95,9 +95,9 @@ const TECHS: Tech[] = [
     rgb: "56,189,248",
     kills: "CSS que nadie se atreve a tocar",
     lens: {
-      reclutador: "DiseÃ±o consistente y rÃ¡pido de iterar.",
+      reclutador: "Diseño consistente y rápido de iterar.",
       fundador: "Cambios visuales en minutos, no en sprints.",
-      ingeniero: "Clases largas a cambio de estilos que no se pisan entre sÃ­.",
+      ingeniero: "Clases largas a cambio de estilos que no se pisan entre sí.",
     },
   },
   {
@@ -105,9 +105,9 @@ const TECHS: Tech[] = [
     name: "Next.js",
     layer: "Frontend",
     rgb: "255,255,255",
-    kills: "PÃ¡ginas que tardan en aparecer",
+    kills: "Páginas que tardan en aparecer",
     lens: {
-      reclutador: "Renderizado hÃ­brido y rutas claras, listo para producciÃ³n.",
+      reclutador: "Renderizado híbrido y rutas claras, listo para producción.",
       fundador: "Mejor carga inicial y SEO sin renunciar a React.",
       ingeniero: "Server components donde aportan, cliente solo donde hace falta.",
     },
@@ -119,7 +119,7 @@ const TECHS: Tech[] = [
     rgb: "108,194,74",
     kills: "Endpoints que sufren con carga real",
     lens: {
-      reclutador: "APIs con contratos claros, validaciÃ³n y auth.",
+      reclutador: "APIs con contratos claros, validación y auth.",
       fundador: "Un backend aburrido y predecible. Es un elogio.",
       ingeniero: "Un solo lenguaje en todo el stack, a cambio de vigilar el event loop.",
     },
@@ -132,7 +132,7 @@ const TECHS: Tech[] = [
     kills: "La consulta de 800 ms que nadie admite",
     lens: {
       reclutador: "Modelado relacional y consultas optimizadas.",
-      fundador: "La base de datos decide cuÃ¡nto cuesta crecer.",
+      fundador: "La base de datos decide cuánto cuesta crecer.",
       ingeniero: "Pienso los accesos antes de crear la primera tabla. EXPLAIN primero.",
     },
   },
@@ -143,9 +143,9 @@ const TECHS: Tech[] = [
     rgb: "55,118,171",
     kills: "Tareas repetitivas que nadie quiere hacer",
     lens: {
-      reclutador: "Scripting y automatizaciÃ³n con cÃ³digo claro y probado.",
+      reclutador: "Scripting y automatización con código claro y probado.",
       fundador: "Automatizas procesos y ahorras horas cada semana.",
-      ingeniero: "Menos magia: scripts simples, documentados y fÃ¡ciles de delegar.",
+      ingeniero: "Menos magia: scripts simples, documentados y fáciles de delegar.",
     },
   },
   {
@@ -153,11 +153,11 @@ const TECHS: Tech[] = [
     name: "Git y CI/CD",
     layer: "Flujo",
     rgb: "240,80,50",
-    kills: "Subir a producciÃ³n rezando",
+    kills: "Subir a producción rezando",
     lens: {
-      reclutador: "Ramas limpias, revisiones y despliegues automÃ¡ticos.",
+      reclutador: "Ramas limpias, revisiones y despliegues automáticos.",
       fundador: "Nuevas funciones en horas, con red de seguridad.",
-      ingeniero: "Cada merge pasa por pruebas. Temer al deploy es deuda tÃ©cnica.",
+      ingeniero: "Cada merge pasa por pruebas. Temer al deploy es deuda técnica.",
     },
   },
   {
@@ -165,10 +165,10 @@ const TECHS: Tech[] = [
     name: "OpenCode",
     layer: "IA",
     rgb: "226,232,240",
-    kills: "Tareas repetitivas que se comen el dÃ­a",
+    kills: "Tareas repetitivas que se comen el día",
     lens: {
-      reclutador: "Flujo asistido por IA, con control total del cÃ³digo.",
-      fundador: "MÃ¡s velocidad de entrega sin perder de vista lo que se construye.",
+      reclutador: "Flujo asistido por IA, con control total del código.",
+      fundador: "Más velocidad de entrega sin perder de vista lo que se construye.",
       ingeniero: "Agente en terminal: reviso cada cambio antes de aceptarlo.",
     },
   },
@@ -177,11 +177,11 @@ const TECHS: Tech[] = [
     name: "Claude",
     layer: "IA",
     rgb: "217,119,87",
-    kills: "Quedarse atascado sin una segunda opiniÃ³n",
+    kills: "Quedarse atascado sin una segunda opinión",
     lens: {
-      reclutador: "ResoluciÃ³n de problemas y revisiÃ³n de cÃ³digo con IA.",
-      fundador: "Ideas y cÃ³digo desbloqueados cuando mÃ¡s lo necesitas.",
-      ingeniero: "Lo uso para pensar y revisar; la decisiÃ³n final siempre es mÃ­a.",
+      reclutador: "Resolución de problemas y revisión de código con IA.",
+      fundador: "Ideas y código desbloqueados cuando más lo necesitas.",
+      ingeniero: "Lo uso para pensar y revisar; la decisión final siempre es mía.",
     },
   },
 ];
@@ -189,13 +189,13 @@ const TECHS: Tech[] = [
 const PHRASES = [
   "cuellos de botella",
   "consultas lentas",
-  "despliegues frÃ¡giles",
-  "bugs de producciÃ³n",
+  "despliegues frágiles",
+  "bugs de producción",
 ];
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€ Logos (SVG propios, simplificados, a color) â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────── Logos (SVG propios, simplificados, a color) ───────── */
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€ Hooks â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────── Hooks ───────── */
 
 function useInView<T extends Element>() {
   const ref = useRef<T>(null);
@@ -220,7 +220,7 @@ function useInView<T extends Element>() {
   return [ref, seen] as const;
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€ Tarjeta de tecnologÃ­a â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────── Tarjeta de tecnología ───────── */
 
 function TechCard({
   tech,
@@ -346,7 +346,7 @@ function TechCard({
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€ SecciÃ³n â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────── Sección ───────── */
 
 export default function StackSection() {
   const { theme } = useTheme();
@@ -387,7 +387,7 @@ export default function StackSection() {
           }`}
         >
           <span className="size-2 rounded-full bg-primary-glow shadow-glow" aria-hidden="true" />
-          03 Â· stack
+          03 · stack
         </span>
         <h2
           className={`mt-6 max-w-4xl text-[clamp(2.25rem,7vw,4.5rem)] font-bold leading-[1.05] tracking-tight ${hacker ? "text-foreground" : "text-[#f1f5ff]"} sm:text-7xl`}
@@ -406,7 +406,7 @@ export default function StackSection() {
           </span>
         </h2>
 
-        <div role="group" aria-label="Filtrar por categorÃ­a" className="mt-8 flex flex-wrap gap-2">
+        <div role="group" aria-label="Filtrar por categoría" className="mt-8 flex flex-wrap gap-2">
           {CATEGORIES.map((c) => {
             const active = filter === c.id;
             return (

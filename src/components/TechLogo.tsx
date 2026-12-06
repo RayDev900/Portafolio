@@ -1,4 +1,4 @@
-﻿export type TechId =
+export type TechId =
   | "html"
   | "css"
   | "js"

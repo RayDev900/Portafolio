@@ -1,15 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ExternalLink,
-  Github,
-  Lightbulb,
-  Target,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ExternalLink, Lightbulb, Target } from "lucide-react";
 
 import { useTheme } from "@/components/ThemeProvider";
+import { GithubLogo } from "@/components/GithubLogo";
 import { TechLogo, techIdFromName } from "@/components/TechLogo";
 import { getNextProject, getProject } from "@/data/projects";
 
@@ -120,7 +113,7 @@ function ProjectDetail() {
               rel="noopener noreferrer"
               className={buttonClass}
             >
-              <Github className="h-4 w-4" aria-hidden="true" /> Repositorio
+              <GithubLogo className="h-4 w-4" /> Repositorio
             </a>
           </div>
         </header>
