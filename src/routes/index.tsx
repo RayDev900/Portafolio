@@ -44,7 +44,11 @@ const nav = [
 ];
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/raydev", icon: <GithubLogo className="h-4 w-4" /> },
+  {
+    label: "GitHub",
+    href: "https://github.com/RayDev900",
+    icon: <GithubLogo className="h-4 w-4" />,
+  },
   {
     label: "LinkedIn",
     href: "https://linkedin.com/in/raydev",

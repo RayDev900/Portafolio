@@ -13,7 +13,7 @@ import { useTheme } from "./ThemeProvider";
 const EMAIL = "hola@raydev.com";
 
 const SOCIALS = [
-  { label: "GitHub", href: "https://github.com/raydev", icon: "github" },
+  { label: "GitHub", href: "https://github.com/RayDev900", icon: "github" },
   { label: "LinkedIn", href: "https://linkedin.com/in/raydev", icon: "linkedin" },
   { label: "Correo", href: `mailto:${EMAIL}`, icon: "mail" },
 ] as const;

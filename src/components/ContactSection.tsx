@@ -192,7 +192,7 @@ export default function ContactSection() {
   const socials: Social[] = [
     {
       label: "GitHub",
-      href: "https://github.com/raydev",
+      href: "https://github.com/RayDev900",
       icon: <GithubLogo className="h-5 w-5" />,
     },
     {
@@ -300,8 +300,8 @@ export default function ContactSection() {
             <ContactCard
               icon={<GithubLogo className="h-5 w-5 text-primary-glow" />}
               title="GitHub"
-              value="github.com/raydev"
-              href="https://github.com/raydev"
+              value="github.com/RayDev900"
+              href="https://github.com/RayDev900"
               inlineIcon={<GithubLogo className="mr-1.5 inline-block h-3.5 w-3.5 align-[-2px]" />}
             />
             <ContactCard
