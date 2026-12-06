@@ -80,7 +80,7 @@ const badges = [
 function Index() {
   const { theme } = useTheme();
   return (
-    <main className="hero-shell relative min-h-screen overflow-hidden bg-background">
+    <main className="hero-shell relative min-h-screen overflow-clip bg-background">
       <div className="bg-grid absolute inset-0" />
       <div className="dev-light absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/20 blur-[140px]" />
       <div className="dev-light absolute -bottom-32 right-[10%] h-[560px] w-[560px] rounded-full bg-primary/25 blur-[130px]" />
@@ -124,7 +124,7 @@ function Index() {
 
       <section
         id="inicio"
-        className="relative z-10 mx-auto flex min-h-[calc(100vh-88px)] max-w-7xl items-center px-4 pb-[46vh] sm:px-6 lg:pb-16"
+        className="relative z-10 mx-auto flex min-h-[calc(100vh-88px)] max-w-7xl scroll-mt-24 items-center px-4 pb-[46vh] sm:px-6 lg:pb-16"
       >
         {/* --- figure: suelta abajo a la derecha, cortada por el borde inferior --- */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-end">
